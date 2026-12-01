@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111522">
+  <meta name="description" content="QUESTBOOK — пиксельный RPG ежедневник">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>QUESTBOOK</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">8-BIT ADVENTURE LOG</div>
+        <h1>QUEST<span>BOOK</span></h1>
+        <p id="today" class="muted"></p>
+      </div>
+      <div class="hero-avatar" aria-label="Пиксельный герой">♟</div>
+    </header>
+
+    <section class="panel hero-panel">
+      <div class="panel-heading">
+        <span>ПРОФИЛЬ ГЕРОЯ</span><span class="rank" id="rank">НОВИЧОК</span>
+      </div>
+      <div class="level-row">
+        <div><small>УРОВЕНЬ</small><strong id="level">01</strong></div>
+        <div class="xp-block">
+          <div class="xp-label"><span>ОПЫТ</span><span id="xpText">0 / 100 XP</span></div>
+          <div class="bar"><div id="xpBar" class="bar-fill"></div></div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div><small>СОБРАНО XP</small><b id="totalXp">0</b></div>
+        <div><small>КВЕСТОВ</small><b id="completedCount">0 / 0</b></div>
+        <div><small>СЕРИЯ</small><b id="streak">0 ДН.</b></div>
+      </div>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="section-title"><h2>ПРОГРЕСС ДНЯ</h2><span id="dayPercent">0%</span></div>
+      <div class="bar big"><div id="dayBar" class="bar-fill green"></div></div>
+      <p id="dayMessage" class="muted">Приключение начинается. Выбери первый квест!</p>
+    </section>
+
+    <section class="quests-section">
+      <div class="section-title"><h2>◈ КВЕСТЫ НА СЕГОДНЯ</h2><span class="pixel-tag">DAILY</span></div>
+      <div id="questList" class="quest-list"></div>
+      <form id="addForm" class="panel add-panel">
+        <h3>+ ДОБАВИТЬ КВЕСТ</h3>
+        <label for="questName">Название задания</label>
+        <input id="questName" maxlength="60" placeholder="Например: Прочитать 10 страниц" required>
+        <label for="questDesc">Описание (необязательно)</label>
+        <input id="questDesc" maxlength="100" placeholder="Маленький шаг к большой цели">
+        <div class="form-row">
+          <div class="difficulty-wrap">
+            <label for="questDifficulty">Сложность</label>
+            <select id="questDifficulty">
+              <option value="10">Лёгкий · 10 XP</option>
+              <option value="25" selected>Обычный · 25 XP</option>
+              <option value="50">Сложный · 50 XP</option>
+              <option value="100">Эпический · 100 XP</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">В ДОСКУ +</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel reward-panel">
+      <div class="section-title"><h2>🏆 ДОСТИЖЕНИЕ</h2><span class="pixel-tag">BADGE</span></div>
+      <div class="achievement">
+        <div class="badge-icon">★</div>
+        <div><b id="achievementTitle">ПЕРВЫЙ ШАГ</b><p id="achievementText" class="muted">Выполни первый квест, чтобы получить значок.</p></div>
+      </div>
+    </section>
+
+    <footer>СОХРАНЕНО ЛОКАЛЬНО · ТВОЯ ИСТОРИЯ — ТВОЯ ИГРА</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

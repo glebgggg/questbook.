@@ -1,0 +1,15 @@
+{
+  "name": "QUESTBOOK — RPG ежедневник",
+  "short_name": "QUESTBOOK",
+  "description": "Пиксельный RPG ежедневник с ежедневными квестами и опытом",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101522",
+  "theme_color": "#111522",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
