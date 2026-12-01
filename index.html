@@ -13,30 +13,23 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div>
-        <div class="eyebrow">8-BIT ADVENTURE LOG</div>
-        <h1>QUEST<span>BOOK</span></h1>
-        <p id="today" class="muted"></p>
-      </div>
+      <div><div class="eyebrow">8-BIT ADVENTURE LOG</div><h1>QUEST<span>BOOK</span></h1><p id="today" class="muted"></p></div>
       <div class="hero-avatar" aria-label="Пиксельный герой">♟</div>
     </header>
 
     <section class="panel hero-panel">
-      <div class="panel-heading">
-        <span>ПРОФИЛЬ ГЕРОЯ</span><span class="rank" id="rank">НОВИЧОК</span>
-      </div>
+      <div class="panel-heading"><span>ПРОФИЛЬ ГЕРОЯ</span><span class="rank" id="rank">НОВИЧОК</span></div>
       <div class="level-row">
         <div><small>УРОВЕНЬ</small><strong id="level">01</strong></div>
-        <div class="xp-block">
-          <div class="xp-label"><span>ОПЫТ</span><span id="xpText">0 / 100 XP</span></div>
-          <div class="bar"><div id="xpBar" class="bar-fill"></div></div>
-        </div>
+        <div class="xp-block"><div class="xp-label"><span>ОПЫТ</span><span id="xpText">0 / 100 XP</span></div><div class="bar"><div id="xpBar" class="bar-fill"></div></div></div>
       </div>
       <div class="stats-row">
         <div><small>СОБРАНО XP</small><b id="totalXp">0</b></div>
         <div><small>КВЕСТОВ</small><b id="completedCount">0 / 0</b></div>
         <div><small>СЕРИЯ</small><b id="streak">0 ДН.</b></div>
+        <div><small>РЕКОРД</small><b id="bestStreak">0 ДН.</b></div>
       </div>
+      <div class="streak-note" id="streakNote">Выполни хотя бы один квест сегодня, чтобы начать серию!</div>
     </section>
 
     <section class="panel progress-panel">
@@ -50,33 +43,27 @@
       <div id="questList" class="quest-list"></div>
       <form id="addForm" class="panel add-panel">
         <h3>+ ДОБАВИТЬ КВЕСТ</h3>
-        <label for="questName">Название задания</label>
-        <input id="questName" maxlength="60" placeholder="Например: Прочитать 10 страниц" required>
-        <label for="questDesc">Описание (необязательно)</label>
-        <input id="questDesc" maxlength="100" placeholder="Маленький шаг к большой цели">
+        <label for="questName">Название задания</label><input id="questName" maxlength="60" placeholder="Например: Прочитать 10 страниц" required>
+        <label for="questDesc">Описание (необязательно)</label><input id="questDesc" maxlength="100" placeholder="Маленький шаг к большой цели">
         <div class="form-row">
-          <div class="difficulty-wrap">
-            <label for="questDifficulty">Сложность</label>
-            <select id="questDifficulty">
-              <option value="10">Лёгкий · 10 XP</option>
-              <option value="25" selected>Обычный · 25 XP</option>
-              <option value="50">Сложный · 50 XP</option>
-              <option value="100">Эпический · 100 XP</option>
-            </select>
-          </div>
-          <button class="btn" type="submit">В ДОСКУ +</button>
+          <div class="difficulty-wrap"><label for="questDifficulty">Сложность</label><select id="questDifficulty"><option value="10">Лёгкий · 10 XP</option><option value="25" selected>Обычный · 25 XP</option><option value="50">Сложный · 50 XP</option><option value="100">Эпический · 100 XP</option></select></div>
         </div>
+        <label for="questDuration">Лимит времени (необязательно)</label>
+        <div class="duration-row"><input id="questDuration" type="number" min="1" max="1440" inputmode="numeric" placeholder="Например, 30"><span>минут</span></div>
+        <button class="btn add-btn" type="submit">ДОБАВИТЬ В ДОСКУ +</button>
       </form>
+    </section>
+
+    <section class="panel notification-panel">
+      <div><b>🔔 УВЕДОМЛЕНИЯ</b><p class="muted">Разреши уведомления, чтобы получать сигналы об окончании таймера, пока приложение открыто или поддерживается браузером.</p></div>
+      <button id="notifyBtn" class="small-btn" type="button">ВКЛЮЧИТЬ</button>
+      <p id="notifyStatus" class="notify-status" aria-live="polite">Статус: не включены</p>
     </section>
 
     <section class="panel reward-panel">
       <div class="section-title"><h2>🏆 ДОСТИЖЕНИЕ</h2><span class="pixel-tag">BADGE</span></div>
-      <div class="achievement">
-        <div class="badge-icon">★</div>
-        <div><b id="achievementTitle">ПЕРВЫЙ ШАГ</b><p id="achievementText" class="muted">Выполни первый квест, чтобы получить значок.</p></div>
-      </div>
+      <div class="achievement"><div class="badge-icon">★</div><div><b id="achievementTitle">ПЕРВЫЙ ШАГ</b><p id="achievementText" class="muted">Выполни первый квест, чтобы получить значок.</p></div></div>
     </section>
-
     <footer>СОХРАНЕНО ЛОКАЛЬНО · ТВОЯ ИСТОРИЯ — ТВОЯ ИГРА</footer>
   </main>
   <div id="toast" class="toast" role="status"></div>
